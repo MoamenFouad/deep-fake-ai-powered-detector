@@ -279,7 +279,8 @@ The app needs about **2 GB of RAM** and no GPU. Where it fits:
 
 | Option | Cost | Fits? |
 |---|---|---|
-| **[Google Cloud Run](https://cloud.google.com/run/pricing)** (the live app) | Free tier, scales to zero; card needed once | Yes, 2 vCPU / 4 GiB |
+| **[Streamlit Community Cloud](https://streamlit.io/cloud)** (the live app, [live/streamlit_app.py](live/streamlit_app.py)) | Free, GitHub sign-in, no card | Yes, about 1.3 GB |
+| [Google Cloud Run](https://cloud.google.com/run/pricing) | Free tier, scales to zero; card needed once | Yes, 2 vCPU / 4 GiB |
 | Your laptop + [Cloudflare quick tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/do-more-with-tunnels/trycloudflare/) | Free, no account | Yes, while the laptop is on |
 | [Azure for Students](https://learn.microsoft.com/en-us/azure/education-hub/about-azure-for-students) + Container Apps | Free $100 credit, no card | Yes |
 | Render free instance | Free | **No**, it has 512 MB of RAM ([Render pricing](https://render.com/pricing)) |

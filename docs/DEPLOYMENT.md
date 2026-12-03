@@ -22,7 +22,8 @@ That number decides which hosting options below are realistic.
 
 | Option | Cost | Card needed | Fits the app? |
 |---|---|---|---|
-| **Google Cloud Run** (the live app) | Free tier, scales to zero | Yes, once | Yes, 2 vCPU / 4 GiB |
+| **Streamlit Community Cloud** (the live app) | Free | **No**, GitHub sign-in only | Yes, the app uses about 1.3 GB |
+| Google Cloud Run | Free tier, scales to zero | Yes, once | Yes, 2 vCPU / 4 GiB |
 | Your laptop + Cloudflare quick tunnel | Free | No | Yes. The link works while the laptop is on |
 | Azure for Students + Container Apps | Free ($100 student credit) | No | Yes, with 1 vCPU / 2 GiB or more |
 | Google Cloud Run | Free tier, then pay as you go | Yes | Yes, with 2 GiB memory |
@@ -75,7 +76,24 @@ open, and a new link is generated every time you start the tunnel.
 Before a presentation: start the app, start the tunnel, open the link on your phone
 once to check it, and keep the laptop plugged in with sleep turned off.
 
-## 3. Host it permanently on Google Cloud Run
+## 3. Host it for free on Streamlit Community Cloud (no card)
+
+[Streamlit Community Cloud](https://streamlit.io/cloud) hosts public apps from a GitHub
+repository for free, with a GitHub sign-in and no card. [`live/streamlit_app.py`](../live/streamlit_app.py)
+wraps the same pipeline (`app/services`) in a Streamlit page: upload, verdict, two views,
+evidence map, detector agreement, closest known cases, what the file says, PDF report,
+samples and video. It uses about 1.3 GB of memory with both detectors loaded.
+
+1. Open [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
+2. **Create app**, then **Deploy a public app from GitHub**.
+3. Repository `MoamenFouad/deep-fake-ai-powered-detector`, branch `main`, main file path
+   `live/streamlit_app.py`, and pick an app URL such as `deepshield`.
+4. **Advanced settings**: Python 3.12. **Deploy**.
+
+The first build takes about 5 to 10 minutes (PyTorch and the two detectors download).
+The app sleeps after a long quiet period; the next visitor wakes it with one click.
+
+## 4. Host it permanently on Google Cloud Run
 
 [Cloud Run](https://cloud.google.com/run/pricing) runs the container only while someone uses
 it. Its monthly free tier is 180,000 vCPU-seconds and 360,000 GiB-seconds, and new Google
@@ -108,7 +126,7 @@ gcloud run services update deepshield --region europe-west1 --min-instances 0   
 Run the same command again to deploy a newer version. To delete everything:
 `gcloud projects delete <project id>`.
 
-## 4. Host it permanently on Azure (free with a student account)
+## 5. Host it permanently on Azure (free with a student account)
 
 [Azure for Students](https://azure.microsoft.com/en-us/free/students) gives full-time
 students a $100 credit with no credit card; you verify with your university email.
@@ -155,7 +173,7 @@ curl -fsSL https://raw.githubusercontent.com/MoamenFouad/deep-fake-ai-powered-de
 
 To stop paying anything at all: `az group delete --name deepshield-rg`.
 
-## 5. Any other container host
+## 6. Any other container host
 
 The same image runs anywhere that offers 2 GB of RAM:
 
