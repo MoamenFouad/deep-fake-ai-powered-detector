@@ -22,6 +22,7 @@ That number decides which hosting options below are realistic.
 
 | Option | Cost | Card needed | Fits the app? |
 |---|---|---|---|
+| **Google Cloud Run** (the live app) | Free tier, scales to zero | Yes, once | Yes, 2 vCPU / 4 GiB |
 | Your laptop + Cloudflare quick tunnel | Free | No | Yes. The link works while the laptop is on |
 | Azure for Students + Container Apps | Free ($100 student credit) | No | Yes, with 1 vCPU / 2 GiB or more |
 | Google Cloud Run | Free tier, then pay as you go | Yes | Yes, with 2 GiB memory |
@@ -74,7 +75,40 @@ open, and a new link is generated every time you start the tunnel.
 Before a presentation: start the app, start the tunnel, open the link on your phone
 once to check it, and keep the laptop plugged in with sleep turned off.
 
-## 3. Host it permanently on Azure (free with a student account)
+## 3. Host it permanently on Google Cloud Run
+
+[Cloud Run](https://cloud.google.com/run/pricing) runs the container only while someone uses
+it. Its monthly free tier is 180,000 vCPU-seconds and 360,000 GiB-seconds, and new Google
+Cloud accounts get trial credit. A card is needed once to turn on billing.
+
+1. Open [Google Cloud Shell](https://shell.cloud.google.com) (a terminal in the browser,
+   already signed in, nothing to install).
+2. Run:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/MoamenFouad/deep-fake-ai-powered-detector/main/deploy/cloudrun.sh | bash
+```
+
+[`deploy/cloudrun.sh`](../deploy/cloudrun.sh) does everything in 15 to 20 minutes:
+- it creates a project, or uses the selected one, and links your billing account;
+- it turns on Cloud Run, Cloud Build and Artifact Registry;
+- Cloud Build builds the image from this repository, with the model weights baked in;
+- it deploys the image with 2 vCPU and 4 GiB, scaling from 0 to 1 copy;
+- it waits until the models are loaded and prints the permanent link
+  (`https://deepshield-<id>.<region>.run.app`).
+
+The first visit after a quiet period takes about a minute while a copy starts. Before a
+presentation, keep one copy warm, then let it sleep again:
+
+```bash
+gcloud run services update deepshield --region europe-west1 --min-instances 1   # before
+gcloud run services update deepshield --region europe-west1 --min-instances 0   # after
+```
+
+Run the same command again to deploy a newer version. To delete everything:
+`gcloud projects delete <project id>`.
+
+## 4. Host it permanently on Azure (free with a student account)
 
 [Azure for Students](https://azure.microsoft.com/en-us/free/students) gives full-time
 students a $100 credit with no credit card; you verify with your university email.
@@ -121,7 +155,7 @@ curl -fsSL https://raw.githubusercontent.com/MoamenFouad/deep-fake-ai-powered-de
 
 To stop paying anything at all: `az group delete --name deepshield-rg`.
 
-## 4. Any other container host
+## 5. Any other container host
 
 The same image runs anywhere that offers 2 GB of RAM:
 

@@ -279,18 +279,20 @@ The app needs about **2 GB of RAM** and no GPU. Where it fits:
 
 | Option | Cost | Fits? |
 |---|---|---|
+| **[Google Cloud Run](https://cloud.google.com/run/pricing)** (the live app) | Free tier, scales to zero; card needed once | Yes, 2 vCPU / 4 GiB |
 | Your laptop + [Cloudflare quick tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/do-more-with-tunnels/trycloudflare/) | Free, no account | Yes, while the laptop is on |
 | [Azure for Students](https://learn.microsoft.com/en-us/azure/education-hub/about-azure-for-students) + Container Apps | Free $100 credit, no card | Yes |
-| Render, 1 CPU / 2 GB instance | $25 per month | Yes |
 | Render free instance | Free | **No**, it has 512 MB of RAM ([Render pricing](https://render.com/pricing)) |
 
-Every push to `main` publishes a ready image, `ghcr.io/moamenfouad/deep-fake-ai-powered-detector`,
-that runs on any of them. On Azure, one command in the browser-based
-[Cloud Shell](https://shell.azure.com) deploys it ([deploy/azure.sh](deploy/azure.sh)):
+On Google Cloud, one command in the browser-based [Cloud Shell](https://shell.cloud.google.com)
+builds and deploys it ([deploy/cloudrun.sh](deploy/cloudrun.sh)):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MoamenFouad/deep-fake-ai-powered-detector/main/deploy/azure.sh | bash
+curl -fsSL https://raw.githubusercontent.com/MoamenFouad/deep-fake-ai-powered-detector/main/deploy/cloudrun.sh | bash
 ```
+
+Every push to `main` also publishes a ready image, `ghcr.io/moamenfouad/deep-fake-ai-powered-detector`,
+for any other container host, and [deploy/azure.sh](deploy/azure.sh) does the same on Azure.
 
 Step-by-step guides: [DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
