@@ -16,6 +16,8 @@
 ![License](https://img.shields.io/badge/license-MIT-0d0d0d)
 
 > **Drop a photo or a video. See if the face is real. See why.**
+>
+> **Live app: [deepshield-depi.streamlit.app](https://deepshield-depi.streamlit.app)**
 
 </div>
 

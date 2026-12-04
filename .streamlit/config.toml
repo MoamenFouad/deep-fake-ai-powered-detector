@@ -7,3 +7,4 @@ textColor = "#141414"
 
 [server]
 maxUploadSize = 60
+maxMessageSize = 250

@@ -80,9 +80,10 @@ once to check it, and keep the laptop plugged in with sleep turned off.
 
 [Streamlit Community Cloud](https://streamlit.io/cloud) hosts public apps from a GitHub
 repository for free, with a GitHub sign-in and no card. [`live/streamlit_app.py`](../live/streamlit_app.py)
-wraps the same pipeline (`app/services`) in a Streamlit page: upload, verdict, two views,
-evidence map, detector agreement, closest known cases, what the file says, PDF report,
-samples and video. It uses about 1.3 GB of memory with both detectors loaded.
+runs the real DeepShield page (`app/static`) inside a Streamlit component, and
+[`live/bridge.js`](../live/bridge.js) sends its API calls (analyze, metrics, PDF report) to
+Python, which runs the same pipeline (`app/services`). It uses about 1.3 GB of memory with
+both detectors loaded. The live app: <https://deepshield-depi.streamlit.app>
 
 1. Open [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
 2. **Create app**, then **Deploy a public app from GitHub**.
