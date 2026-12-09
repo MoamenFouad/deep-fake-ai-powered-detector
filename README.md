@@ -392,6 +392,8 @@ so their absence proves nothing. Read the
 Built by **Moamen Ahmed Fouad** for the DEPI Machine Learning track (2026).
 [GitHub @MoamenFouad](https://github.com/MoamenFouad)
 
+DEPI team 215: Moamen Ahmed Fouad (team leader), Abdelghfar Mahmoud Abdelghfar and Youssef Ashraf Abd Elwkel.
+
 ## 📄 License
 
 MIT, see [LICENSE](LICENSE). Model weights and datasets keep their own licenses.
